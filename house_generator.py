@@ -1,4 +1,5 @@
 from maya import cmds
+import random
 
 # choses a pouvoir modifier
 
@@ -16,6 +17,11 @@ from maya import cmds
 
 # bouton randomize pour ville?
 # mettre un range de valeurs paramétrables et randomize x nombre de batiments avec valeurs
+
+# couleurs du building paramétrable
+# bouton randomize pour les couleurs 
+# idéalement les memes couleurs pour tout les étages et le toit en couleur différente des autres.
+
 
 def generate_house(self):
 
@@ -54,7 +60,7 @@ def extra_floors(cube, height, add_floors_checked, nbr_floors):
     if add_floors_checked:
         
         for i in range(1, nbr_floors):
-        # Duplique le cube de base
+            # Duplique le cube de base
             new_floors = cmds.duplicate(cube, name=f"houseFloors_{i}")[0]
         
             # Positionne l'étage au dessus du précédent.
@@ -80,13 +86,19 @@ def generate_roof(self, height, nbr_floors):
     elif roof_type == "Flat":
 
         flat_roof = cmds.polyCube(width=1, height=0.5, depth=1, name="flat_roof")[0]
-        # Positionne le toit sur le dessus de l'édifice
-        cmds.move(0, house_height, 0, flat_roof, relative=True)
+        
+        # Déplace le pivot et positionne le toit sur le dessus de l'édifice
+        ##cmds.xform(flat_roof,worldSpace=True,pivots=(0, 0, 0))
+        ##cmds.move(0, house_height, 0, flat_roof, relative=True)
 
 
     elif roof_type == "Cone":
         
-        #cone_roof = cmds.polyCone()
+        cone_roof = cmds.polyCone(name="flat_roof")[0]
+        
+        # Déplace le pivot et positionne le toit sur le dessus de l'édifice
+        ##cmds.xform(cone_roof, pivots=(0, -height / 2.0, 0), objectSpace=True)
+        ##cmds.move(0, house_height, 0, cone_roof, relative=True)
 
 
 
