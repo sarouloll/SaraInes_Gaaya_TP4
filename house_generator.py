@@ -2,7 +2,7 @@ from maya import cmds
 
 # choses a pouvoir modifier
 
-# checkboxes = 2e etage?
+## checkboxes = 2e etage?
 # porte? 
 # fenetres?
 # - si oui? nbr de fenetres
@@ -10,9 +10,12 @@ from maya import cmds
 # déroulement de choix = forme du toit
 
 # valeurs/sliders 
-# - largeur
-# - hauteur
-# - profondeur
+## - largeur
+## - hauteur
+## - profondeur
+
+# bouton randomize pour ville?
+# mettre un range de valeurs paramétrables et randomize x nombre de batiments avec valeurs
 
 def generate_house(self):
 
@@ -22,6 +25,7 @@ def generate_house(self):
     depth = self.depth.value()
     is_checked = self.add_floors.isChecked()
     nbr_floors = self.floors.value()
+    
 
     cmds.undoInfo(openChunk=True) # CTRL Z
 
@@ -30,6 +34,7 @@ def generate_house(self):
         # Fonctions à exécuter
         cube = create_body(width, height, depth)
         extra_floors(cube, height, is_checked, nbr_floors)
+        generate_roof(self, height, nbr_floors)
         
     finally:
 
@@ -38,23 +43,52 @@ def generate_house(self):
 
 def create_body(width, height, depth):
     cube = cmds.polyCube(width=width, height=height, depth=depth, name="houseBody")[0]
+    # Déplacer le cube vers le haut
+    cmds.move(0, height / 2, 0, cube)
+    # Déplacer le pivot à la base du cube
+    cmds.xform(cube,worldSpace=True,pivots=(0, 0, 0))
     return cube
 
 def extra_floors(cube, height, add_floors_checked, nbr_floors):
 
     if add_floors_checked:
         
-        for i in range(1, nbr_floors + 1):
+        for i in range(1, nbr_floors):
         # Duplique le cube de base
             new_floors = cmds.duplicate(cube, name=f"houseFloors_{i}")[0]
         
             # Positionne l'étage au dessus du précédent.
-            y_offset = height * i
-            cmds.move(0, y_offset, 0, new_floors, relative=True)
+            floors_y_offset = height * i
+            cmds.move(0, floors_y_offset, 0, new_floors, relative=True)
 
     else:
-
         return
+
+
+def generate_roof(self, height, nbr_floors):
+
+    roof_type = self.roof_shape.currentText()
+    house_height = height * nbr_floors
+
+    if roof_type == "Triangle":
+        triangle_roof = cmds.polyPrism( numberOfSides=3,length=2.0,sideLength=2.0, name="triangular_roof")[0]
+        cmds.setAttr(f"{triangle_roof}.rotateZ", 90)
+
+        # Positionne le toit sur le dessus de l'édifice
+        cmds.move(0, house_height, 0, triangle_roof, relative=True)
+
+    elif roof_type == "Flat":
+
+        flat_roof = cmds.polyCube(width=1, height=0.5, depth=1, name="flat_roof")[0]
+        # Positionne le toit sur le dessus de l'édifice
+        cmds.move(0, house_height, 0, flat_roof, relative=True)
+
+
+    elif roof_type == "Cone":
+        
+        #cone_roof = cmds.polyCone()
+
+
 
 
 

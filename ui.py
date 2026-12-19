@@ -1,5 +1,6 @@
 import house_generator
-from PySide6.QtWidgets import (QWidget, QGridLayout, QPushButton, QSpinBox, QLabel, QGroupBox, QCheckBox )
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QWidget, QGridLayout, QPushButton, QSpinBox, QLabel, QGroupBox, QCheckBox, QComboBox, QSlider )
 
 class HouseGenerator(QWidget):
     def __init__(self):
@@ -13,6 +14,7 @@ class HouseGenerator(QWidget):
 
         # Fonctions à ajouter à la fenêtre
         self.main_structure()
+        self.roof_structure()
 
         # Ajout du bouton de création et liaison 
         self.create_button = QPushButton("Create")
@@ -31,7 +33,6 @@ class HouseGenerator(QWidget):
         self.depth = QSpinBox()
         self.depth.setRange(1, 500)
 
-
         self.add_floors = QCheckBox()
         self.floors = QSpinBox()
         self.floors.setRange(1, 100)
@@ -46,14 +47,33 @@ class HouseGenerator(QWidget):
 
         house_body_layout.addWidget(QLabel("Add more floors? "), 1, 0)
         house_body_layout.addWidget(self.add_floors, 1, 1)
-        house_body_layout.addWidget(QLabel("How many additionnal floors : "), 1, 3)
+        house_body_layout.addWidget(QLabel("How many total floors? : "), 1, 3)
         house_body_layout.addWidget(self.floors, 1, 4)
 
         self.layout.addWidget(house_body)
 
+
+    def roof_structure(self):
+        roof_body = QGroupBox("Roof Structure")
+        roof_body_layout = QGridLayout(roof_body)
+
+        self.roof_shape = QComboBox()
+        self.roof_shape.addItems(["Triangle", "Flat", "Cone"])
+        self.roof_size = QSlider(Qt.Orientation.Horizontal)
+        self.roof_size.setRange(1,500)
+
+        # Ajout à l'interface
+        roof_body_layout.addWidget(QLabel("Select your desired roof shape: "), 0, 0)
+        roof_body_layout.addWidget(self.roof_shape, 0, 1)
+        roof_body_layout.addWidget(QLabel("Change roof size: "), 1, 0)
+        roof_body_layout.addWidget(self.roof_size, 1, 1)
+
+        self.layout.addWidget(roof_body)
+
     def on_clicked(self):
         # Execute la fonction dans house_generator.py
         house_generator.generate_house(self)
+        house_generator.generate_roof(self)
 
 
 # ____________________________________________________________________________________________________________________
