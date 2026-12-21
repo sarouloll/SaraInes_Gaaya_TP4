@@ -1,7 +1,8 @@
 import importlib
-import house_generator
-import ui
+import HouseGenerator.scripts.HouseGenerator.house_generator as house_generator
+import HouseGenerator.scripts.HouseGenerator.ui as ui
 
+# Reload le module
 importlib.reload(ui)
 importlib.reload(house_generator)
 

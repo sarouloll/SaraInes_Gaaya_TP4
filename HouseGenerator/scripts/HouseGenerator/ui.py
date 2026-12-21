@@ -1,5 +1,5 @@
 import random
-import house_generator
+import HouseGenerator.scripts.HouseGenerator.house_generator as house_generator
 import maya.OpenMayaUI as omui
 from shiboken6 import wrapInstance
 from PySide6.QtCore import Qt
@@ -39,6 +39,7 @@ class HouseGenerator(QWidget):
         house_body = QGroupBox("Main Structure")
         house_body_layout = QGridLayout(house_body)
 
+        # Configuration des éléments paramétrables
         self.width = QSpinBox()
         self.width.setRange(1, 500)
         self.height = QSpinBox()
@@ -46,6 +47,7 @@ class HouseGenerator(QWidget):
         self.depth = QSpinBox()
         self.depth.setRange(1, 500)
 
+        # Éléments des étages additionnels si activé.
         self.add_floors = QCheckBox()
         self.floors = QSpinBox()
         self.floors.setRange(1, 100)
@@ -70,6 +72,7 @@ class HouseGenerator(QWidget):
         roof_body = QGroupBox("Roof Structure")
         roof_body_layout = QGridLayout(roof_body)
 
+        # Configuration des éléments paramétrables
         self.roof_shape = QComboBox()
         self.roof_shape.addItems(["Triangle", "Flat", "Cone"])
 
@@ -84,6 +87,7 @@ class HouseGenerator(QWidget):
         fenestration_body = QGroupBox("Fenestration Structure")
         fenestration_body_layout = QGridLayout(fenestration_body)
 
+        # Configuration des éléments paramétrables
         self.windows = QSpinBox()
 
         # Ajout à l'interface
@@ -97,16 +101,19 @@ class HouseGenerator(QWidget):
         structure_color = QGroupBox("House Color")
         structure_color_layout = QGridLayout(structure_color)
 
+        # Configuration des bouttons des choix de couleurs
         self.btn_house_color = QPushButton("Choose House Color")
         self.btn_roof_color = QPushButton("Choose Roof Color")
         self.btn_windows_color = QPushButton("Choose Windows Color")
         self.btn_random_color = QPushButton("Randomize Colors")
 
+        # Connection des boutons aux fonctions 
         self.btn_house_color.clicked.connect(self.pick_house_color)
         self.btn_roof_color.clicked.connect(self.pick_roof_color)
         self.btn_windows_color.clicked.connect(self.pick_windows_color)
         self.btn_random_color.clicked.connect(self.randomize_colors)
 
+        # Ajout à l'interface
         structure_color_layout.addWidget(QLabel("Walls color:"), 0, 0)
         structure_color_layout.addWidget(self.btn_house_color, 0, 1)
         structure_color_layout.addWidget(QLabel("Roof color:"), 1, 0)
@@ -119,8 +126,10 @@ class HouseGenerator(QWidget):
 
 
     def pick_house_color(self):
+        # Ouvre le widget 
         house_color = QColorDialog.getColor()
-        
+
+        # Cherche la valeur de la couleur RGB choisie
         if house_color.isValid():
             self.house_color = house_color.getRgbF()[:3]
             self.btn_house_color.setStyleSheet(f"background-color: {house_color.name()};")
@@ -129,8 +138,10 @@ class HouseGenerator(QWidget):
             
 
     def pick_roof_color(self):
+        # Ouvre le widget 
         roof_color = QColorDialog.getColor()
-        
+
+        # Cherche la valeur de la couleur RGB choisie
         if roof_color.isValid():
             self.roof_color = roof_color.getRgbF()[:3]
             self.btn_roof_color.setStyleSheet(f"background-color: {roof_color.name()};")
@@ -140,8 +151,10 @@ class HouseGenerator(QWidget):
 
 
     def pick_windows_color(self):
+        # Ouvre le widget 
         windows_color = QColorDialog.getColor()
-        
+
+        # Cherche la valeur de la couleur RGB choisie
         if windows_color.isValid():
             self.windows_color = windows_color.getRgbF()[:3]
             self.btn_windows_color.setStyleSheet(f"background-color: {windows_color.name()};")
@@ -150,9 +163,11 @@ class HouseGenerator(QWidget):
 
 
     def randomize_colors(self):
+        # Valeur random en RBG 
         self.house_color = (random.random(), random.random(), random.random())
         self.roof_color = (random.random(), random.random(), random.random())
         self.windows_color = (random.random(), random.random(), random.random())
+        # Change la couleur du bouton à celle choisie 
         self.btn_house_color.setStyleSheet (f"background-color: rgb({int(self.house_color[0]*255)}, {int(self.house_color[1]*255)}, {int(self.house_color[2]*255)});")
         self.btn_roof_color.setStyleSheet (f"background-color: rgb({int(self.roof_color[0]*255)}, {int(self.roof_color[1]*255)}, {int(self.roof_color[2]*255)});")
         self.btn_windows_color.setStyleSheet(f"background-color: rgb({int(self.windows_color[0]*255)}, {int(self.windows_color[1]*255)}, {int(self.windows_color[2]*255)});")
