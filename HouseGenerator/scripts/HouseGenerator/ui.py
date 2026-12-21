@@ -1,5 +1,5 @@
 import random
-import HouseGenerator.scripts.HouseGenerator.house_generator as house_generator
+from HouseGenerator import house_generator
 import maya.OpenMayaUI as omui
 from shiboken6 import wrapInstance
 from PySide6.QtCore import Qt

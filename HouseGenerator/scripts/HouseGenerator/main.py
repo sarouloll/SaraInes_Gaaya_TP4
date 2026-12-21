@@ -1,13 +1,13 @@
 import importlib
-import HouseGenerator.scripts.HouseGenerator.house_generator as house_generator
-import HouseGenerator.scripts.HouseGenerator.ui as ui
+from HouseGenerator import house_generator
+from HouseGenerator import ui
 
 # Reload le module
-importlib.reload(ui)
 importlib.reload(house_generator)
+importlib.reload(ui)
 
 # Éxécution principale du programme
-def main():
+def show():
     global tool_window
     try:
         tool_window.close()
@@ -16,4 +16,3 @@ def main():
     tool_window = ui.HouseGenerator()
     tool_window.show()
 
-main()
